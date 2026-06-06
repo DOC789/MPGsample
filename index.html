@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Prompt Generator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3fb;color:#0f172a}
+header{background:linear-gradient(135deg,#06142e,#0f3b78);color:white;padding:34px 16px;text-align:center}
+header h1{margin:0;font-size:28px}
+header p{max-width:850px;margin:10px auto 0;line-height:1.6}
+.container{max-width:1100px;margin:22px auto;padding:14px}
+.card{background:white;border:1px solid #cfe0ff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 8px 22px rgba(15,23,42,.08)}
+h2{margin-top:0;color:#0f3b78;font-size:20px}
+h3{color:#0f3b78;margin-bottom:8px}
+label{font-weight:bold;display:block;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+textarea{min-height:95px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.checklist label{font-weight:normal;display:flex;gap:8px;margin:7px 0;align-items:flex-start}
+.checklist input{width:auto;margin-top:3px}
+button{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+.btn-primary{background:#0f3b78;color:white}
+.btn-copy{background:#16a34a;color:white}
+.btn-reset{background:#dc2626;color:white}
+.btn-dark{background:#020617;color:white}
+.result{width:100%;min-height:430px;background:#020617;color:#e5e7eb;padding:18px;border-radius:14px;white-space:pre-wrap;font-family:Consolas,monospace;line-height:1.6}
+.notice{background:#fff7ed;border-left:5px solid #f97316;padding:12px;border-radius:10px;line-height:1.5}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#06142e,#0f3b78)}
+.login-box{width:100%;max-width:420px;background:white;border-radius:20px;padding:25px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.login-box h1{margin:0 0 8px;color:#0f3b78;text-align:center}
+.login-box p{text-align:center;color:#475569;line-height:1.5}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{background:#e0ecff;color:#0f3b78;padding:8px 12px;border-radius:999px;font-weight:bold;font-size:13px}
+@media(max-width:768px){
+  .grid{grid-template-columns:1fr}
+  header h1{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="login-wrap">
+  <div class="login-box">
+    <h1>Login Master Prompt Generator</h1>
+    <p>Masukkan akses untuk membuka aplikasi Master Prompt Generator.</p>
+
+    <label>UserID</label>
+    <input id="masterUser" value="admin" placeholder="Masukkan UserID">
+
+    <label>Password</label>
+    <input id="masterPass" type="password" value="123" placeholder="Masukkan Password">
+
+    <button class="btn-primary" style="width:100%;margin-top:15px" onclick="loginMaster()">Login</button>
+
+    <p style="font-size:13px;margin-top:15px">
+      Default: <b>admin</b> / <b>123</b>
+    </p>
+  </div>
+</div>
+
+<div id="appPage" style="display:none">
+
+<header>
+  <h1>Master Prompt Generator</h1>
+  <p>Aplikasi induk untuk membuat prompt teknis agar AI bisa membuat aplikasi generator baru berbasis HTML dan JavaScript.</p>
+</header>
+
+<div class="container">
+
+<div class="topbar">
+  <span class="badge">Login Master Aktif</span>
+  <button class="btn-reset" onclick="logoutMaster()">Logout Master</button>
+</div>
+
+<div class="notice">
+  <b>Catatan:</b> Aplikasi ini bukan untuk membuat prompt biasa, tetapi untuk membuat prompt teknis pembuat aplikasi generator baru.
+</div>
+
+<div class="card">
+  <h2>1. Nama Generator</h2>
+
+  <label>Nama Aplikasi Generator Baru</label>
+  <input id="namaGenerator" value="Generator SEO">
+
+  <label>Jenis Generator</label>
+  <select id="jenisGenerator">
+    <option>Generator Artikel SEO</option>
+    <option>Generator Landing Page</option>
+    <option>Generator Script CS</option>
+    <option>Generator Data Analyst</option>
+    <option>Generator SOP Bisnis</option>
+    <option>Generator Copywriting</option>
+    <option>Generator Meta Ads</option>
+    <option>Generator Google Ads</option>
+    <option>Generator Konten Instagram</option>
+    <option>Generator Konten TikTok</option>
+    <option>Generator Email Marketing</option>
+    <option>Generator WhatsApp Follow Up</option>
+    <option>Generator Quiz</option>
+    <option>Generator Assessment</option>
+    <option>Generator LMS</option>
+    <option>Generator CRM</option>
+    <option>Generator Marketplace</option>
+    <option>Generator Prompt Gambar</option>
+    <option>Generator Prompt Video</option>
+    <option>Custom</option>
+  </select>
+
+  <label>Tujuan Generator</label>
+  <textarea id="tujuanGenerator">Membuat aplikasi generator baru yang mampu menghasilkan prompt HTML dan JavaScript sesuai kebutuhan pengguna.</textarea>
+
+  <label>Target Pengguna</label>
+  <textarea id="targetPengguna">UMKM, digital marketer, content creator, guru, programmer pemula, admin bisnis, dan pemilik usaha.</textarea>
+</div>
+
+<div class="card">
+  <h2>2. Daftar Input Form</h2>
+  <label>Field yang harus ada di aplikasi generator baru</label>
+  <textarea id="daftarInput">Nama produk
+Target market
+Masalah utama
+Manfaat produk
+Keunggulan produk
+Gaya bahasa
+Warna desain
+Nomor WhatsApp
+Larangan
+Perintah tambahan</textarea>
+</div>
+
+<div class="card">
+  <h2>3. Jenis Output</h2>
+  <div class="grid checklist">
+    <label><input type="checkbox" value="Prompt HTML" class="jenisOutput" checked> Prompt HTML</label>
+    <label><input type="checkbox" value="Prompt JavaScript" class="jenisOutput" checked> Prompt JavaScript</label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4. Spesifikasi Teknis</h2>
+  <div class="grid checklist">
+    <label><input type="checkbox" value="HTML satu file" class="teknis" checked> HTML satu file</label>
+    <label><input type="checkbox" value="CSS internal" class="teknis" checked> CSS internal</label>
+    <label><input type="checkbox" value="JavaScript internal" class="teknis" checked> JavaScript internal</label>
+    <label><input type="checkbox" value="Tanpa database" class="teknis" checked> Tanpa database</label>
+    <label><input type="checkbox" value="Tanpa API" class="teknis" checked> Tanpa API</label>
+    <label><input type="checkbox" value="Tanpa framework" class="teknis" checked> Tanpa framework</label>
+    <label><input type="checkbox" value="Font Awesome" class="teknis"> Font Awesome</label>
+    <label><input type="checkbox" value="Bootstrap CDN" class="teknis"> Bootstrap CDN</label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>5. Spesifikasi Desain</h2>
+  <textarea id="desain">Mobile-first
+Warna navy
+Card rounded
+Tombol besar
+Tampilan modern profesional
+Nyaman digunakan di HP
+Area hasil mudah dibaca
+Form rapi dan tidak membingungkan</textarea>
+</div>
+
+<div class="card">
+  <h2>6. Larangan</h2>
+  <textarea id="larangan">Jangan menggunakan database
+Jangan menggunakan API
+Jangan menggunakan backend
+Jangan membuat output terpotong
+Jangan mengubah struktur utama
+Jangan menghapus fitur generate, copy, dan reset</textarea>
+</div>
+
+<div class="card">
+  <h2>7. Format Hasil</h2>
+  <select id="formatHasil">
+    <option>Full source code satu file HTML</option>
+    <option>Prompt teknis saja</option>
+    <option>Prompt + struktur aplikasi</option>
+    <option>Prompt + source code HTML dan JavaScript</option>
+  </select>
+</div>
+
+<div class="card">
+  <h2>8. Security Generator Baru</h2>
+
+  <h3>Login & Akses Generator Baru</h3>
+  <label>UserID Default Generator Baru</label>
+  <input id="userDefault" value="admin">
+
+  <label>Password Default Generator Baru</label>
+  <input id="passwordDefault" value="123">
+
+  <div class="grid checklist">
+    <label><input type="checkbox" value="Login UserID dan Password" class="security" checked> Login UserID + Password</label>
+    <label><input type="checkbox" value="Login sederhana di JavaScript" class="security" checked> Login sederhana JavaScript</label>
+    <label><input type="checkbox" value="Tombol logout" class="security" checked> Tombol Logout</label>
+  </div>
+
+  <h3>Proteksi Source Ringan Generator Baru</h3>
+  <div class="grid checklist">
+    <label><input type="checkbox" value="Nonaktifkan klik kanan" class="security" checked> Nonaktifkan klik kanan</label>
+    <label><input type="checkbox" value="Nonaktifkan Ctrl+U" class="security" checked> Nonaktifkan Ctrl+U</label>
+    <label><input type="checkbox" value="Nonaktifkan Ctrl+S" class="security" checked> Nonaktifkan Ctrl+S</label>
+    <label><input type="checkbox" value="Nonaktifkan Ctrl+Shift+I" class="security" checked> Nonaktifkan Ctrl+Shift+I</label>
+    <label><input type="checkbox" value="Nonaktifkan F12" class="security" checked> Nonaktifkan F12</label>
+    <label><input type="checkbox" value="Anti copy text" class="security" checked> Anti Copy Text</label>
+    <label><input type="checkbox" value="Anti select text" class="security" checked> Anti Select Text</label>
+    <label><input type="checkbox" value="Anti drag" class="security" checked> Anti Drag</label>
+    <label><input type="checkbox" value="Deteksi DevTools" class="security" checked> Deteksi DevTools</label>
+  </div>
+</div>
+
+<div class="card">
+  <h2>9. Perintah Tambahan</h2>
+  <textarea id="tambahan">Pastikan aplikasi generator baru mudah digunakan oleh pemula, tampil rapi di HP, dan hasil promptnya siap copy paste.</textarea>
+</div>
+
+<div class="card">
+  <button class="btn-primary" onclick="generatePrompt()">Generate Prompt</button>
+  <button class="btn-copy" onclick="copyPrompt()">Copy Prompt</button>
+  <button class="btn-reset" onclick="resetForm()">Reset</button>
+</div>
+
+<div class="card">
+  <h2>Hasil Prompt Teknis</h2>
+  <div id="hasil" class="result">Hasil prompt akan muncul di sini...</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const MASTER_USER = "admin";
+const MASTER_PASS = "123";
+
+function loginMaster(){
+  const u = document.getElementById("masterUser").value.trim();
+  const p = document.getElementById("masterPass").value.trim();
+
+  if(u === MASTER_USER && p === MASTER_PASS){
+    localStorage.setItem("mpg_login","yes");
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("appPage").style.display = "block";
+  }else{
+    alert("UserID atau Password salah.");
+  }
+}
+
+function logoutMaster(){
+  localStorage.removeItem("mpg_login");
+  document.getElementById("loginPage").style.display = "flex";
+  document.getElementById("appPage").style.display = "none";
+}
+
+window.onload = function(){
+  if(localStorage.getItem("mpg_login") === "yes"){
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("appPage").style.display = "block";
+  }
+};
+
+function getChecked(className){
+  return Array.from(document.querySelectorAll('.' + className + ':checked'))
+    .map(item => '- ' + item.value)
+    .join('\n');
+}
+
+function generatePrompt(){
+  const nama = document.getElementById('namaGenerator').value.trim();
+  const jenisGenerator = document.getElementById('jenisGenerator').value;
+  const tujuan = document.getElementById('tujuanGenerator').value.trim();
+  const target = document.getElementById('targetPengguna').value.trim();
+  const daftarInput = document.getElementById('daftarInput').value.trim();
+  const jenisOutput = getChecked('jenisOutput');
+  const teknis = getChecked('teknis');
+  const desain = document.getElementById('desain').value.trim();
+  const larangan = document.getElementById('larangan').value.trim();
+  const formatHasil = document.getElementById('formatHasil').value;
+  const security = getChecked('security');
+  const userDefault = document.getElementById('userDefault').value.trim();
+  const passwordDefault = document.getElementById('passwordDefault').value.trim();
+  const tambahan = document.getElementById('tambahan').value.trim();
+
+  if(!nama || !tujuan || !target){
+    alert('Nama Generator, Tujuan Generator, dan Target Pengguna wajib diisi.');
+    return;
+  }
+
+  const prompt = `Anda adalah Senior Web App Developer, Prompt Engineer, UI/UX Designer, dan System Architect.
+
+Tugas Anda adalah membuat aplikasi generator baru bernama:
+
+${nama}
+
+JENIS GENERATOR:
+${jenisGenerator}
+
+PENTING:
+Aplikasi ini bukan prompt biasa.
+Aplikasi ini adalah aplikasi generator baru yang bertugas menghasilkan prompt HTML dan JavaScript sesuai kebutuhan pengguna.
+
+TUJUAN GENERATOR:
+${tujuan}
+
+TARGET PENGGUNA:
+${target}
+
+DAFTAR INPUT FORM YANG HARUS ADA:
+${daftarInput || '- Tentukan input form yang paling relevan berdasarkan tujuan generator.'}
+
+JENIS OUTPUT YANG DIHASILKAN:
+${jenisOutput || '- Prompt HTML\n- Prompt JavaScript'}
+
+SPESIFIKASI TEKNIS:
+${teknis || '- HTML satu file\n- CSS internal\n- JavaScript internal\n- Tanpa database\n- Tanpa API'}
+
+SPESIFIKASI DESAIN:
+${desain || '- Mobile-first\n- Warna navy\n- Card rounded\n- Tombol besar\n- Tampilan modern profesional'}
+
+FITUR SECURITY:
+${security || '- Login UserID dan Password\n- Nonaktifkan klik kanan\n- Nonaktifkan Ctrl+U\n- Nonaktifkan Ctrl+S\n- Nonaktifkan F12'}
+
+LOGIN DEFAULT:
+UserID: ${userDefault || 'admin'}
+Password: ${passwordDefault || '123'}
+
+CATATAN SECURITY:
+Karena aplikasi dibuat dalam bentuk HTML statis, fitur seperti login JavaScript, anti klik kanan, anti Ctrl+U, anti Ctrl+S, anti F12, anti copy, dan deteksi DevTools hanya bersifat proteksi ringan untuk menghambat user awam.
+Jangan klaim sebagai keamanan penuh.
+Namun tetap buatkan fitur tersebut sesuai permintaan.
+
+LARANGAN:
+${larangan || '- Jangan membuat kode terpotong.\n- Jangan mengubah struktur utama.\n- Jangan menggunakan database.\n- Jangan menggunakan API.'}
+
+FORMAT HASIL YANG DIMINTA:
+${formatHasil}
+
+PERINTAH TAMBAHAN:
+${tambahan || '- Tidak ada.'}
+
+FITUR WAJIB APLIKASI GENERATOR BARU:
+1. Ada halaman login sederhana.
+2. Login menggunakan UserID dan Password default.
+3. Setelah login berhasil, tampil halaman utama generator.
+4. Ada form input lengkap sesuai daftar input.
+5. Ada tombol Generate.
+6. Ada tombol Copy.
+7. Ada tombol Reset.
+8. Ada area hasil prompt.
+9. Ada tombol Logout.
+10. Ada validasi sederhana.
+11. Output yang dihasilkan harus berupa prompt HTML dan JavaScript.
+12. Tampilan responsive dan nyaman digunakan di HP.
+13. Nonaktifkan klik kanan.
+14. Nonaktifkan Ctrl+U.
+15. Nonaktifkan Ctrl+S.
+16. Nonaktifkan Ctrl+Shift+I.
+17. Nonaktifkan F12.
+18. Nonaktifkan copy text.
+19. Nonaktifkan drag.
+20. Tambahkan deteksi DevTools sederhana.
+
+ALUR KERJA APLIKASI:
+1. User membuka aplikasi.
+2. User harus login terlebih dahulu.
+3. Jika UserID dan Password benar, user masuk ke halaman generator.
+4. User mengisi form.
+5. User klik Generate.
+6. JavaScript menyusun prompt berdasarkan input user.
+7. Prompt muncul di area hasil.
+8. User bisa copy prompt.
+9. User bisa reset form.
+10. User bisa logout.
+
+OUTPUT YANG HARUS ANDA BERIKAN:
+1. Analisa singkat kebutuhan aplikasi.
+2. Struktur form aplikasi.
+3. Struktur output yang dihasilkan.
+4. Full source code HTML, CSS, dan JavaScript dalam satu file.
+5. Panduan penggunaan singkat.
+
+ATURAN FINAL:
+- Jangan memotong kode.
+- Jangan memberikan source code sebagian.
+- Semua kode harus lengkap dari awal sampai akhir.
+- Pastikan semua fungsi berjalan.
+- Pastikan tampilan responsive.
+- Pastikan aplikasi langsung bisa dijalankan setelah disimpan sebagai file .html.
+- Semua CSS dan JavaScript harus internal dalam satu file.
+- Jangan menggunakan database.
+- Jangan menggunakan API.
+- Jangan menggunakan backend.
+- Jangan menggunakan framework kecuali diminta.`;
+
+  document.getElementById('hasil').innerText = prompt;
+}
+
+function copyPrompt(){
+  const hasil = document.getElementById('hasil').innerText;
+  if(!hasil || hasil === 'Hasil prompt akan muncul di sini...'){
+    alert('Belum ada prompt yang bisa disalin.');
+    return;
+  }
+  navigator.clipboard.writeText(hasil).then(function(){
+    alert('Prompt berhasil disalin.');
+  }).catch(function(){
+    alert('Gagal menyalin. Silakan copy manual.');
+  });
+}
+
+function resetForm(){
+  if(confirm('Yakin ingin reset semua input?')){
+    document.querySelectorAll('#appPage input, #appPage textarea, #appPage select').forEach(function(el){
+      if(el.type === 'checkbox'){
+        el.checked = false;
+      }else{
+        el.value = '';
+      }
+    });
+    document.getElementById('hasil').innerText = 'Hasil prompt akan muncul di sini...';
+  }
+}
+
+document.addEventListener("contextmenu", function(e){
+  e.preventDefault();
+});
+
+document.addEventListener("keydown", function(e){
+  const key = e.key.toLowerCase();
+
+  if(e.key === "F12"){
+    e.preventDefault();
+    alert("F12 dinonaktifkan.");
+  }
+
+  if(e.ctrlKey && key === "u"){
+    e.preventDefault();
+    alert("Ctrl+U dinonaktifkan.");
+  }
+
+  if(e.ctrlKey && key === "s"){
+    e.preventDefault();
+    alert("Ctrl+S dinonaktifkan.");
+  }
+
+  if(e.ctrlKey && e.shiftKey && key === "i"){
+    e.preventDefault();
+    alert("Inspect Element dinonaktifkan.");
+  }
+
+  if(e.ctrlKey && key === "c"){
+    e.preventDefault();
+    alert("Copy text dinonaktifkan.");
+  }
+});
+
+document.addEventListener("dragstart", function(e){
+  e.preventDefault();
+});
+
+document.body.style.userSelect = "none";
+</script>
+
+</body>
+</html>
